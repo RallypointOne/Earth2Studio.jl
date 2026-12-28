@@ -26,6 +26,7 @@ for (name, desc) in SUBMODULES
 end
 
 function __init__()
+    Sys.isapple() && (ENV["KMP_DUPLICATE_LIB_OK"] = "TRUE")  # pip torch bundles a second libomp next to conda's llvm-openmp
     pyimport("truststore").inject_into_ssl()  # Julia's OpenSSL has no CA bundle; use the OS trust store
     pyimport("os").environ.setdefault("FINDLIBS_DISABLE_PACKAGE", "yes")  # use conda's libeccodes, not eccodeslib's
     pycopy!(earth2studio, pyimport("earth2studio"))
