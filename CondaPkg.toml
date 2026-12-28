@@ -9,7 +9,6 @@ pygrib = ""
 jasper = "<4.3"  # 4.3.0 bumped its soname but not its pin; eccodes still links libjasper 4.2
 rasterio = ""
 truststore = ""
-pytorch = ""  # conda-forge torch shares conda's libomp; the pip wheel bundles a second copy that aborts on macOS
 python-dateutil = "<3"  # arraylake (earth2studio[data]) requires <3
 
 [pip.deps.earth2studio]
