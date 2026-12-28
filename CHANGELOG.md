@@ -15,3 +15,4 @@ Initial release.
 
 - Fresh installs: pinned `python-dateutil<3`, which `arraylake` requires, and made the eccodes bindings load the conda `libeccodes`, which fixes a crash when two `libeccodes` versions were loaded into one process.
 - Pinned `jasper<4.3`: conda-forge's jasper 4.3.0 renamed its shared library (`libjasper.so.7` to `.so.8`) without changing its version pin, so `import earth2studio` failed in `pygrib` against an `eccodes` built for 4.2.
+- macOS: torch now comes from conda-forge (`pytorch`) instead of the pip wheel. Newer torch wheels bundle their own `libomp.dylib`, which aborted with `OMP: Error #15` when loaded next to conda's `llvm-openmp`.
