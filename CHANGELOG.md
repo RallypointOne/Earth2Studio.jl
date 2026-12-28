@@ -15,3 +15,4 @@ Initial release.
 
 - Fresh installs: pinned `python-dateutil<3`, which `arraylake` requires, and made the eccodes bindings load the conda `libeccodes`, which fixes a crash when two `libeccodes` versions were loaded into one process.
 - Pinned `jasper<4.3`: conda-forge's jasper 4.3.0 renamed its shared library (`libjasper.so.7` to `.so.8`) without changing its version pin, so `import earth2studio` failed in `pygrib` against an `eccodes` built for 4.2.
+- macOS: `using Earth2Studio` no longer aborts with `OMP: Error #15`. The torch 2.16 wheel bundles its own `libomp.dylib`, which loads next to conda's `llvm-openmp`. Earth2Studio now sets `KMP_DUPLICATE_LIB_OK=TRUE` on macOS so both runtimes can load. LLVM does not support running two OpenMP runtimes in one process.
