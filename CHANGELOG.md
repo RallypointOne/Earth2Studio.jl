@@ -14,3 +14,4 @@ Initial release.
 ### Fixed
 
 - Fresh installs: pinned `python-dateutil<3`, which `arraylake` requires, and made the eccodes bindings load the conda `libeccodes`, which fixes a crash when two `libeccodes` versions were loaded into one process.
+- Pinned `jasper<4.3`: conda-forge's jasper 4.3.0 renamed its shared library (`libjasper.so.7` to `.so.8`) without changing its version pin, so `import earth2studio` failed in `pygrib` against an `eccodes` built for 4.2.
